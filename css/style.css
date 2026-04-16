@@ -1,0 +1,29 @@
+/*
+ body
+ used to centralize all of my content
+ */
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2em;
+    /*
+    used this video for a multi-layer background
+    https://youtu.be/QMoKpkE3c6s
+     */
+    background:
+    fixed repeating-linear-gradient(
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.3) 1px,
+    transparent 1px,
+    transparent 75px
+    ), fixed repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.3) 1px,
+    transparent 0.5px,
+    transparent 75px
+    ), black;
+    color: white;
+}
