@@ -9,21 +9,55 @@ body {
     align-items: center;
     margin: 2em;
     /*
-    used this video for a multi-layer background
-    https://youtu.be/QMoKpkE3c6s
+    Background animation
+    This project uses a background animation inspired by the second example from:
+    https://alvarotrigo.com/blog/animated-backgrounds-css/
+    (Alvaro Trigo – Animated Backgrounds with Pure CSS)
      */
-    background:
-    fixed repeating-linear-gradient(
-    rgba(255, 255, 255, 0.3),
-    rgba(255, 255, 255, 0.3) 1px,
-    transparent 1px,
-    transparent 75px
-    ), fixed repeating-linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.3),
-    rgba(255, 255, 255, 0.3) 1px,
-    transparent 0.5px,
-    transparent 75px
-    ), black;
-    color: white;
+    /*
+    Increasing bg size so bg can actually move and somewhere
+     */
+    background-size: 200% 200%;
+    background-image: linear-gradient(-45deg, darkblue 0%, #ff357f 25%, darkblue 51%, #ff357f 100%);
+    /*
+    webkit used to support older versions of browsers, nowadays nobody really uses it, mostly just in case
+     */
+    -webkit-animation: AnimateBG 10s ease infinite;
+    animation: AnimateBG 10s ease infinite;
 }
+
+@-webkit-keyframes AnimateBG {
+    0% {
+        /*
+        This is the start point of my animated background(and the end as well)
+         */
+        background-position: 0 50%;
+    }
+    50% {
+        /*
+        When animation is done by 50% it will have this position horizontally right and vertically centred
+         */
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0 50%;
+        /*
+        end point, where background restarts the animation
+        same for @keyframe animateBG
+         */
+    }
+}
+
+@keyframes AnimateBG {
+    0% {
+        background-position: 0 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0 50%;
+    }
+}
+
+
