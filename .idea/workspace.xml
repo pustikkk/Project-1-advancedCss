@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1c0511b0-f7e5-41d7-bc0f-175ec190ae91" name="Changes" comment="added font-family (Space Grotesk) and font colour">
+    <list default="true" id="1c0511b0-f7e5-41d7-bc0f-175ec190ae91" name="Changes" comment="added a bit animation for &lt;a&gt; elements">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/css/style.css" afterDir="false" />
     </list>
@@ -73,7 +73,7 @@
       <workItem from="1776359622582" duration="7832000" />
       <workItem from="1776386174859" duration="2252000" />
       <workItem from="1776441215927" duration="3000" />
-      <workItem from="1776624261979" duration="1481000" />
+      <workItem from="1776624261979" duration="10358000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit for this project">
       <option name="closed" value="true" />
@@ -107,7 +107,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776387289391</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="added a bit animation for &lt;a&gt; elements">
+      <option name="closed" value="true" />
+      <created>1776625768910</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1776625768910</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -118,6 +126,7 @@
     <MESSAGE value="created multi layer background" />
     <MESSAGE value="instead of what I had decided to change my background" />
     <MESSAGE value="added font-family (Space Grotesk) and font colour" />
-    <option name="LAST_COMMIT_MESSAGE" value="added font-family (Space Grotesk) and font colour" />
+    <MESSAGE value="added a bit animation for &lt;a&gt; elements" />
+    <option name="LAST_COMMIT_MESSAGE" value="added a bit animation for &lt;a&gt; elements" />
   </component>
 </project>

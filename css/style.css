@@ -6,7 +6,7 @@ body {
     color: #fff7f7;
 
     display: grid;
-    text-align: center;
+    grid-template-columns:   min(90%) 1fr;
     font-size: 18px;
     /*
     Background animation
@@ -60,16 +60,55 @@ body {
     }
 }
 
-header, main {
-
+h1 {
+    text-align: center;
 }
+
+ header, main, footer, aside {
+     grid-column: 1;
+     grid-gap: 1em;
+     place-items: center;
+     text-align: center;
+}
+nav, .skip-link{
+    text-align: center;
+    position: sticky;
+    font-size: 20px;
+    font-weight: bolder;
+    top: 0;
+    z-index: 1000;
+    grid-column: 2;
+    background-color: black;
+}
+
+
+nav ul li {
+    list-style: none;
+}
+main ul li, aside ul li, footer ul li{
+    list-style: none;
+}
+
+nav ul {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    text-align: center;
+}
+ol li {
+    list-style-position: inside;
+}
+a:hover{
+    color: color-mix(rgba(0, 0, 139, 100%), rgba(255, 53, 127, 100%));
+}
+
+
 a {
     text-decoration: none;
-    color: black;
+    color: lightgoldenrodyellow;
 }
-a:hover {
-    color: color-mix(rgba(0, 0, 139, 100), rgba(255, 53, 127, 100));
-}
+
+
+
 
 
 
