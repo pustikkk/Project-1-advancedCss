@@ -5,7 +5,9 @@ body {
     font-family:  "Space Grotesk",sans-serif;
     color: #fff7f7;
 
-    
+    display: grid;
+    text-align: center;
+    font-size: 18px;
     /*
     Background animation
     This project uses a background animation inspired by the second example from:
@@ -57,6 +59,18 @@ body {
         background-position: 0 50%;
     }
 }
+
+header, main {
+
+}
+a {
+    text-decoration: none;
+    color: black;
+}
+a:hover {
+    color: color-mix(rgba(0, 0, 139, 100), rgba(255, 53, 127, 100));
+}
+
 
 
 
