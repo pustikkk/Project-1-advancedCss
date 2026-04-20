@@ -30,7 +30,7 @@ gradient text for headings with animations
 used this video https://www.youtube.com/shorts/IQT4aI_Iup4
 to make a text gradient and decided to try to apply the same animation function as I did for background animation and this worked!
  */
-
+/* Animated gradient text applied to headings and hovered links */
 h1, main h2,h3,a:hover:not(.skip-link, .link-github) {
     background-image: linear-gradient(90deg, green,yellow,deepskyblue, white);
     background-size: 200% 200%;
@@ -40,7 +40,7 @@ h1, main h2,h3,a:hover:not(.skip-link, .link-github) {
     animation: Animation 10s ease infinite;
     -webkit-animation: Animation 10s ease infinite;
 }
-
+/* Webkit version of animation keyframes for compatibility */
 @-webkit-keyframes Animation {
     0% {
         /*
@@ -62,7 +62,7 @@ h1, main h2,h3,a:hover:not(.skip-link, .link-github) {
          */
     }
 }
-
+/* Standard keyframes for animation */
 @keyframes Animation {
     0% {
         background-position: 0 50%;
@@ -75,16 +75,18 @@ h1, main h2,h3,a:hover:not(.skip-link, .link-github) {
     }
 }
 
+/* Center main title */
 h1 {
     text-align: center;
 }
-
+/* Layout containers centered in grid */
  header, main, footer, aside {
      grid-column: 1;
      grid-gap: 1em;
      place-items: center;
      text-align: center;
 }
+/* Navigation positioned in second grid column + sticky */
 nav, .skip-link{
     text-align: center;
     position: sticky;
@@ -95,45 +97,46 @@ nav, .skip-link{
     grid-column: 2;
     background-color: black;
 }
+/* Hover effect for skip link */
 .skip-link:hover{
     transition: 0.5s;
     color: rebeccapurple;
 }
 
-nav ul li {
+/* Remove bullets from all main/aside/footer lists */
+nav ul li, main ul li, aside ul li, footer ul li{
     list-style: none;
 }
-main ul li, aside ul li, footer ul li{
-    list-style: none;
-}
-
+/* Navigation spacing and centering */
 nav ul {
     margin-bottom: 0.5rem;
     padding: 0.5rem;
     text-align: center;
 }
+/* Ordered list styling */
 ol li {
     list-style-position: inside;
 }
 
-
-
+/* Link styling */
 a {
     text-decoration: none;
     color: #f6f69f;
 
 }
-
+/* GitHub icon link container */
 .link-github {
     display: inline-block;
     width: 100px;
     height: 100px;
 }
+/* Hover effect for GitHub link and SVG icon */
 .link-github:hover,svg:hover {
     transition: 1s;
     color: rebeccapurple;
     fill: rebeccapurple; !important;
 }
+/* SVG icon sizing and color */
 svg {
     width: 100px;
     height: 100px;
@@ -144,35 +147,34 @@ svg {
 code for mobile phones and tablets
  */
 @media (max-width: 768px) {
-
+    /* Switch layout to single column */
     body {
         grid-template-columns: 1fr;
         font-size: 16px;
     }
-
-    nav,
-    .skip-link {
+    /* Reset nav positioning for mobile */
+    nav, .skip-link {
         grid-column: 1;
         position: static;
         font-size: 18px;
     }
-
+    /* Stack nav items vertically */
     nav ul {
         display: flex;
         flex-direction: column;
         gap: 0.75rem;
         padding: 1rem 0;
     }
-
+    /* Adjust spacing for all sections */
     header, main, footer, aside {
         grid-column: 1;
         padding: 0 1rem;
     }
-
+    /* Container padding adjustment */
     .container {
         padding: 0 1rem;
     }
-
+    /* Responsive heading sizes */
     h1 {
         font-size: 2rem;
     }
@@ -184,18 +186,17 @@ code for mobile phones and tablets
     h3 {
         font-size: 1.2rem;
     }
-
+    /* Smaller icons for mobile */
     svg {
         width: 60px;
         height: 60px;
     }
-
+    /* Reset GitHub link sizing */
     .link-github {
         width: auto;
         height: auto;
     }
-
-
+    /* Remove left padding from lists */
     main ul,
     aside ul,
     footer ul {
