@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=News+Cycle:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&display=swap');
 
-
+/* Main page layout + typography */
 body {
     font-family:  "Space Grotesk",sans-serif;
     color: #fff7f7;
-
     display: grid;
     grid-template-columns:   min(90%) 1fr;
+    min-height: 100vh;
     font-size: 18px;
     /*
     Background animation
@@ -15,18 +15,33 @@ body {
     (Alvaro Trigo – Animated Backgrounds with Pure CSS)
      */
     /*
-    Increasing bg size so bg can actually move and somewhere
+    Increasing bg size so bg can actually move somewhere
      */
     background-size: 200% 200%;
     background-image: linear-gradient(-45deg, rgba(0, 0, 139, 0.52) 0%, rgba(255, 53, 127, 0.6) 25%, rgba(0, 0, 139, 0.52) 51%, rgba(255, 53, 127, 0.6) 100%);
     /*
     webkit used to support older versions of browsers, nowadays nobody really uses it, mostly just in case
      */
-    -webkit-animation: AnimateBG 10s ease infinite;
-    animation: AnimateBG 10s ease infinite;
+    -webkit-animation: Animation 10s ease infinite;
+    animation: Animation 10s ease infinite;
+}
+/*
+gradient text for headings with animations
+used this video https://www.youtube.com/shorts/IQT4aI_Iup4
+to make a text gradient and decided to try to apply the same animation function as I did for background animation and this worked!
+ */
+
+h1, main h2,h3,a:hover:not(.skip-link, .link-github) {
+    background-image: linear-gradient(90deg, green,yellow,deepskyblue, white);
+    background-size: 200% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: Animation 10s ease infinite;
+    -webkit-animation: Animation 10s ease infinite;
 }
 
-@-webkit-keyframes AnimateBG {
+@-webkit-keyframes Animation {
     0% {
         /*
         This is the start point of my animated background(and the end as well)
@@ -48,7 +63,7 @@ body {
     }
 }
 
-@keyframes AnimateBG {
+@keyframes Animation {
     0% {
         background-position: 0 50%;
     }
@@ -80,7 +95,10 @@ nav, .skip-link{
     grid-column: 2;
     background-color: black;
 }
-
+.skip-link:hover{
+    transition: 0.5s;
+    color: rebeccapurple;
+}
 
 nav ul li {
     list-style: none;
@@ -97,19 +115,93 @@ nav ul {
 ol li {
     list-style-position: inside;
 }
-a:hover{
-    color: color-mix(rgba(0, 0, 139, 100%), rgba(255, 53, 127, 100%));
-}
+
 
 
 a {
     text-decoration: none;
-    color: lightgoldenrodyellow;
+    color: #f6f69f;
+
 }
 
+.link-github {
+    display: inline-block;
+    width: 100px;
+    height: 100px;
+}
+.link-github:hover,svg:hover {
+    transition: 1s;
+    color: rebeccapurple;
+    fill: rebeccapurple; !important;
+}
+svg {
+    width: 100px;
+    height: 100px;
+    fill: lightgoldenrodyellow;
+}
+
+/*
+code for mobile phones and tablets
+ */
+@media (max-width: 768px) {
+
+    body {
+        grid-template-columns: 1fr;
+        font-size: 16px;
+    }
+
+    nav,
+    .skip-link {
+        grid-column: 1;
+        position: static;
+        font-size: 18px;
+    }
+
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem 0;
+    }
+
+    header, main, footer, aside {
+        grid-column: 1;
+        padding: 0 1rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+
+    svg {
+        width: 60px;
+        height: 60px;
+    }
+
+    .link-github {
+        width: auto;
+        height: auto;
+    }
 
 
-
+    main ul,
+    aside ul,
+    footer ul {
+        padding-left: 0;
+    }
+}
 
 
 
